@@ -22,7 +22,11 @@ from ...sql_helper.globals import gvarstatus
 from ..resources.states import states
 
 LOGS = logging.getLogger(__name__)
-imdb = Cinemagoer()
+try:
+    imdb = Cinemagoer('http')
+except Exception:
+    LOGS.exception("Failed to initialize IMDb client")
+    imdb = None
 
 mov_titles = [
     "long imdb title",
