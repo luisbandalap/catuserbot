@@ -120,10 +120,12 @@ class Config(object):
     WATCH_COUNTRY = os.environ.get("WATCH_COUNTRY", "IN")
     # Last.fm plugin  https://graph.org/Guide-for-LASTFM-02-03
     BIO_PREFIX = os.environ.get("BIO_PREFIX", None)
+    LASTFM_SERVER = os.environ.get("LASTFM_SERVER", None)
     LASTFM_API = os.environ.get("LASTFM_API", None)
     LASTFM_SECRET = os.environ.get("LASTFM_SECRET", None)
     LASTFM_USERNAME = os.environ.get("LASTFM_USERNAME", None)
     LASTFM_PASSWORD = os.environ.get("LASTFM_PASSWORD", None)
+    LASTFM_POLLING_TIME = int(os.environ.get("LASTFM_POLLING_TIME", 10))
     # Open ai api // get from here: https://platform.openai.com/account/api-keys
     OPENAI_API_KEY = os.environ.get("OPENAI_API_KEY", None)
     # Spotify API for spotify.py // get from here :  https://developer.spotify.com/dashboard/login

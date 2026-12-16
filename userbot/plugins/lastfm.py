@@ -10,6 +10,7 @@ from urllib import parse
 
 from pylast import (
     LastFMNetwork,
+    LibreFMNetwork,
     MalformedResponseError,
     NetworkError,
     User,
@@ -33,14 +34,26 @@ plugin_category = "extra"
 
 DEFAULT_BIO = gvarstatus("DEFAULT_BIO")
 BIO_PREFIX = Config.BIO_PREFIX
+LASTFM_SERVER = Config.LASTFM_SERVER
 LASTFM_API = Config.LASTFM_API
 LASTFM_SECRET = Config.LASTFM_SECRET
 LASTFM_USERNAME = Config.LASTFM_USERNAME
 LASTFM_PASS = md5(Config.LASTFM_PASSWORD) if Config.LASTFM_PASSWORD else None
 FEATURING_REGEX = "((([Ff][Ee]?[Aa]?[Tt]\\.)|([Ff][Ee][Aa][Tt][Uu][Rr][Ii][Nn][Gg])).*)"
-POLLING_TIME = 6
+POLLING_TIME = Config.LASTFM_POLLING_TIME
 
-if LASTFM_API and LASTFM_SECRET and LASTFM_USERNAME and LASTFM_PASS:
+if LASTFM_SERVER and LASTFM_API and LASTFM_SECRET and LASTFM_USERNAME and LASTFM_PASS:
+    parsed_url = parse.urlparse(LASTFM_SERVER)
+    lastfm = LibreFMNetwork(
+        api_key=LASTFM_API,
+        api_secret=LASTFM_SECRET,
+        username=LASTFM_USERNAME,
+        password_hash=LASTFM_PASS,
+    )
+    lastfm.ws_server = (f"{parsed_url.netloc}", f"{parsed_url.path}")
+    lastfm.ws_scheme = parsed_url.scheme
+    lastfm.homepage = f"{parsed_url.scheme}://{parsed_url.netloc}"
+elif LASTFM_API and LASTFM_SECRET and LASTFM_USERNAME and LASTFM_PASS:
     lastfm = LastFMNetwork(
         api_key=LASTFM_API,
         api_secret=LASTFM_SECRET,
